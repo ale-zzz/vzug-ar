@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V-ZUG AR</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FEFBF4;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 500px; height: 500px;
+      background: rgba(200, 185, 160, 0.25);
+      top: -150px; left: -150px;
+    }
+    body::after {
+      width: 400px; height: 400px;
+      background: rgba(180, 170, 150, 0.18);
+      bottom: -100px; right: -100px;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(340px, 90vw);
+      padding: 2.5rem 2rem;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(40px) saturate(160%);
+      -webkit-backdrop-filter: blur(40px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 2px 0 rgba(255,255,255,0.95) inset,
+        0 24px 48px rgba(160, 145, 120, 0.18);
+      text-align: center;
+    }
+
+    .icon-wrap {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.5rem;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.95);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,1) inset,
+        0 4px 12px rgba(160,145,120,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-wrap svg {
+      width: 30px;
+      height: 30px;
+      stroke: rgba(60, 55, 45, 0.6);
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: rgba(30, 25, 20, 0.88);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .model {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: rgba(30, 25, 20, 0.35);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .ar-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.95rem 1.5rem;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.6);
+      border: 1px solid rgba(255,255,255,0.95);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,1) inset,
+        0 6px 20px rgba(160,145,120,0.15);
+      color: rgba(30, 25, 20, 0.78);
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-family: inherit;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .ar-btn:hover {
+      background: rgba(255,255,255,0.8);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,1) inset,
+        0 8px 28px rgba(160,145,120,0.22);
+    }
+
+    .ar-btn:active {
+      transform: scale(0.97);
+    }
+
+    .ar-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: rgba(30, 25, 20, 0.5);
+      flex-shrink: 0;
+    }
+
+    .hint {
+      margin-top: 1.25rem;
+      font-size: 0.65rem;
+      color: rgba(30, 25, 20, 0.28);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <div class="icon-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+        <path d="M2 17l10 5 10-5"/>
+        <path d="M2 12l10 5 10-5"/>
+      </svg>
+    </div>
+
+    <h1>CombiAir V6000</h1>
+    <p class="model">C6T660TCHG &nbsp;·&nbsp; V-ZUG</p>
+
+    <a class="ar-btn" href="C6T660TCHG.usdz" rel="ar">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+      </svg>
+      In AR ansehen
+    </a>
+
+    <p class="hint">Safari auf iPhone oder iPad erforderlich</p>
+
+  </div>
+</body>
+</html>
